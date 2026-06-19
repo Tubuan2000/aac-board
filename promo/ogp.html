@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1600px; height: 900px; }
+  body {
+    font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: linear-gradient(135deg, #1f7a8c 0%, #14606e 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+  /* やわらかい背景の丸 */
+  .blob { position: absolute; border-radius: 50%; opacity: .12; background: #fff; }
+  .blob.b1 { width: 520px; height: 520px; top: -160px; right: 520px; }
+  .blob.b2 { width: 360px; height: 360px; bottom: -120px; left: -80px; opacity:.10; }
+
+  .left {
+    width: 760px;
+    padding: 0 70px;
+    position: relative;
+    z-index: 2;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,.16);
+    border: 2px solid rgba(255,255,255,.4);
+    padding: 10px 20px; border-radius: 999px;
+    font-size: 26px; font-weight: 800; margin-bottom: 28px;
+  }
+  h1 { font-size: 84px; font-weight: 900; letter-spacing: 1px; line-height: 1.05; }
+  h1 .ja { display:block; }
+  .tagline {
+    font-size: 38px; font-weight: 800; line-height: 1.5; margin: 26px 0 30px;
+  }
+  .tagline .hl { color: #ffd166; }
+  .features { list-style: none; font-size: 27px; font-weight: 700; line-height: 1.9; }
+  .features li::before { content: "✓ "; color: #ffd166; font-weight: 900; }
+  .url {
+    margin-top: 34px; display: inline-block; white-space: nowrap;
+    background: #ffd166; color: #14606e;
+    font-size: 27px; font-weight: 900; letter-spacing: -0.5px;
+    padding: 16px 26px; border-radius: 16px;
+  }
+
+  /* 右側：カードのモック */
+  .right {
+    flex: 1; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+  }
+  .device {
+    width: 620px;
+    background: #f3f6f8;
+    border-radius: 40px;
+    padding: 26px;
+    box-shadow: 0 40px 100px rgba(0,0,0,.35);
+    transform: rotate(-3deg);
+  }
+  .device__bar {
+    background: #1f7a8c; color: #fff; border-radius: 18px;
+    padding: 16px 22px; font-size: 26px; font-weight: 800;
+    display: flex; justify-content: space-between; align-items:center;
+    margin-bottom: 18px;
+  }
+  .device__bar .mini { font-size:20px; background:rgba(255,255,255,.2); padding:6px 12px; border-radius:10px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    aspect-ratio: 1/1; border-radius: 22px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; box-shadow: 0 4px 10px rgba(0,0,0,.08);
+    border: 3px solid rgba(0,0,0,.05);
+  }
+  .card .e { font-size: 64px; line-height: 1; }
+  .card .l { font-size: 30px; font-weight: 900; color: #1f2b33; }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <div class="left">
+    <span class="badge">🗣️ AAC ・ 特別支援教育</span>
+    <h1><span class="ja">はなそうボード</span></h1>
+    <p class="tagline">ことばが出にくくても、<br><span class="hl">タップで「つたえる」</span>。</p>
+    <ul class="features">
+      <li>ブラウザで動く（スマホ・タブレット・PC）</li>
+      <li>インストール不要・無料・オープンソース</li>
+      <li>先生がカードを自由にカスタマイズ</li>
+    </ul>
+    <span class="url">tubuan2000.github.io/aac-board</span>
+  </div>
+
+  <div class="right">
+    <div class="device">
+      <div class="device__bar"><span>はなそうボード</span><span class="mini">🔊 よみあげ</span></div>
+      <div class="grid">
+        <div class="card" style="background:#d8f3dc"><span class="e">⭕️</span><span class="l">はい</span></div>
+        <div class="card" style="background:#ffccd5"><span class="e">❌</span><span class="l">いいえ</span></div>
+        <div class="card" style="background:#caf0f8"><span class="e">🚽</span><span class="l">トイレ</span></div>
+        <div class="card" style="background:#ffb3a7"><span class="e">🆘</span><span class="l">たすけて</span></div>
+        <div class="card" style="background:#fff3b0"><span class="e">😊</span><span class="l">うれしい</span></div>
+        <div class="card" style="background:#bde0fe"><span class="e">🥤</span><span class="l">のみたい</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
