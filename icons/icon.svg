@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="はなそうボード">
+  <rect width="512" height="512" rx="96" fill="#1f7a8c"/>
+  <g fill="#ffffff">
+    <path d="M120 130h180a40 40 0 0 1 40 40v90a40 40 0 0 1-40 40h-70l-58 48v-48h-52a40 40 0 0 1-40-40v-90a40 40 0 0 1 40-40z"/>
+  </g>
+  <g fill="#ffd166">
+    <circle cx="178" cy="215" r="16"/>
+    <circle cx="234" cy="215" r="16"/>
+    <circle cx="290" cy="215" r="16"/>
+  </g>
+  <g fill="#ffffff" opacity="0.95">
+    <path d="M330 300h70a36 36 0 0 1 36 36v70a36 36 0 0 1-36 36h-12v36l-44-36h-14a36 36 0 0 1-36-36v-70a36 36 0 0 1 36-36z"/>
+  </g>
+</svg>

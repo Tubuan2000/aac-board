@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f7a8c" />
+  <title>はなそうボード — AACコミュニケーションボード</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== ヘッダー ===== -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <h1 class="topbar__title" id="boardTitle">はなそうボード</h1>
+    </div>
+    <div class="topbar__right">
+      <button id="sentenceToggle" class="btn btn--ghost" aria-pressed="false" title="ぶんをつくる">📝 ぶん</button>
+      <button id="modeToggle" class="btn btn--ghost" title="へんしゅうモード">🔒 へんしゅう</button>
+      <button id="menuBtn" class="btn btn--ghost" title="メニュー">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ===== 文を作るストリップ ===== -->
+  <section id="sentenceBar" class="sentence" hidden aria-label="つくった文">
+    <div id="sentenceItems" class="sentence__items" aria-live="polite"></div>
+    <div class="sentence__actions">
+      <button id="sentenceSpeak" class="btn btn--primary" title="よみあげる">🔊 よむ</button>
+      <button id="sentenceBack" class="btn btn--ghost" title="ひとつもどす">⌫</button>
+      <button id="sentenceClear" class="btn btn--ghost" title="ぜんぶけす">🗑️</button>
+    </div>
+  </section>
+
+  <!-- ===== カテゴリのタブ ===== -->
+  <nav id="categoryTabs" class="tabs" aria-label="カテゴリ"></nav>
+
+  <!-- ===== カードのグリッド ===== -->
+  <main id="grid" class="grid" aria-label="カード"></main>
+
+  <!-- ===== メニュー（設定）ダイアログ ===== -->
+  <dialog id="menuDialog" class="dialog">
+    <form method="dialog" class="dialog__body">
+      <h2>せってい</h2>
+
+      <label class="field">
+        <span>ボードの名前</span>
+        <input id="setTitle" type="text" />
+      </label>
+
+      <label class="field">
+        <span>はやさ（よみあげ速度）<b id="rateVal"></b></span>
+        <input id="setRate" type="range" min="0.5" max="1.5" step="0.1" />
+      </label>
+
+      <label class="field">
+        <span>こえの高さ <b id="pitchVal"></b></span>
+        <input id="setPitch" type="range" min="0.5" max="1.5" step="0.1" />
+      </label>
+
+      <label class="field">
+        <span>よこの数（カードの列）<b id="colsVal"></b></span>
+        <input id="setCols" type="range" min="2" max="6" step="1" />
+      </label>
+
+      <label class="field">
+        <span>こえ（音声）</span>
+        <select id="setVoice"></select>
+      </label>
+
+      <hr />
+      <h3>データ（先生むけ）</h3>
+      <div class="dialog__row">
+        <button id="exportBtn" type="button" class="btn">⬇️ かきだす(JSON)</button>
+        <button id="importBtn" type="button" class="btn">⬆️ よみこむ(JSON)</button>
+        <input id="importFile" type="file" accept="application/json" hidden />
+      </div>
+      <div class="dialog__row">
+        <button id="resetBtn" type="button" class="btn btn--danger">🔄 さいしょにもどす</button>
+      </div>
+      <p class="hint">かきだしたJSONをGitHubで共有すれば、ほかの先生もよみこんで使えます。</p>
+
+      <menu class="dialog__footer">
+        <button value="close" class="btn btn--primary">とじる</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <!-- ===== カード編集ダイアログ ===== -->
+  <dialog id="cardDialog" class="dialog">
+    <form method="dialog" class="dialog__body">
+      <h2 id="cardDialogTitle">カードをついか</h2>
+      <input id="cardId" type="hidden" />
+
+      <label class="field">
+        <span>ことば（カードに出る文字）</span>
+        <input id="cardLabel" type="text" required maxlength="20" />
+      </label>
+
+      <label class="field">
+        <span>絵文字（アイコン）</span>
+        <input id="cardEmoji" type="text" maxlength="4" placeholder="例: 🍎 😊 🚽" />
+      </label>
+
+      <label class="field">
+        <span>よみあげる言葉（くうらん＝ことばと同じ）</span>
+        <input id="cardSay" type="text" maxlength="40" placeholder="例: トイレに いきたいです" />
+      </label>
+
+      <label class="field">
+        <span>いろ</span>
+        <input id="cardColor" type="color" />
+      </label>
+
+      <button id="cardPreview" type="button" class="btn btn--ghost">🔊 ためし読み</button>
+
+      <menu class="dialog__footer">
+        <button id="cardDelete" type="button" class="btn btn--danger" hidden>けす</button>
+        <button id="cardCancel" type="button" class="btn btn--ghost">やめる</button>
+        <button id="cardSave" type="button" class="btn btn--primary">ほぞん</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="board.default.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

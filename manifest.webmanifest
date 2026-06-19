@@ -1,0 +1,15 @@
+{
+  "name": "はなそうボード — AACコミュニケーションボード",
+  "short_name": "はなそうボード",
+  "description": "タップで音声が出る、カスタマイズできる絵カード。特別支援教育向けのオープンソースAAC。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6f8",
+  "theme_color": "#1f7a8c",
+  "lang": "ja",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
